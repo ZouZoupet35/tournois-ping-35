@@ -1,6 +1,12 @@
 {
- "maj": "2026-11-28T13:55:51+00:00",
+ "maj": "2026-11-28T14:25:00+00:00",
  "sources": [
+  {
+   "nom": "Tennis2Table (tennis2table.com)",
+   "ok": true,
+   "nb": 1,
+   "erreur": ""
+  },
   {
    "nom": "Comité 35 (cdtt35.com)",
    "ok": true,
@@ -8,11 +14,48 @@
    "erreur": ""
   },
   {
+   "nom": "Tournois TT (tournois-tt.fr)",
+   "ok": true,
+   "nb": 85,
+   "erreur": ""
+  },
+  {
    "nom": "Ligue de Bretagne (lbretagnett.com)",
    "ok": true,
    "nb": 3,
    "erreur": ""
+  },
+  {
+   "nom": "Sites des clubs du 35",
+   "ok": true,
+   "nb": 5,
+   "erreur": ""
   }
  ],
- "tournois": []
+ "tournois": [
+  {
+   "id": "cd4ee7e9bd43",
+   "nom": "Tournoi National Visual",
+   "type": "fftt",
+   "date_debut": "2027-01-02",
+   "date_fin": "2027-01-03",
+   "heure": "9h00",
+   "ville": "Cesson-Sévigné",
+   "code_postal": "35510",
+   "adresse": "1d Boulevard de Dézerseul, 35510 Cesson-Sévigné",
+   "lat": 48.1189174,
+   "lon": -1.5976746,
+   "tableaux": "— Samedi 2 janvier 2027 —\n9h00 · 500 à 799 points (60 places)\n10h15 · 500 à 1399 points (60 places)\n11h30 · 500 à 999 points (60 places)\n12h45 · 500 à 1699 points (48 places)\n14h30 · 500 à 1199 points (60 places)\n15h45 · 500 à n°1000 (36 places)\n17h00 · Tableau féminin (24 places)\n— Dimanche 3 janvier 2027 —\n9h00 · 500 à 899 points (60 places)\n10h15 · 500 à 1599 points (60 places)\n11h30 · 500 à 1099 points (60 places)\n13h00 · Benjamins / Minimes (24 places)\n13h00 · 500 à 1999 points (48 places)\n14h45 · 500 à 1299 points (60 places)\n16h00 · 500 à n°1 (24 places)",
+   "prix": "",
+   "date_limite": "",
+   "lien_inscription": "https://www.occessontt.fr/tournoi-visual/",
+   "lien_source": "https://tennis2table.com/tournoi-national-visual-2",
+   "lien_reglement": "https://tennis2table.com/wp-content/uploads/t2t-reglements/reglement-tournoi-2-3-janvier-2027-dd061ba6a8.pdf",
+   "homologation": "",
+   "description": "Du 2 au 3 janvier 2027 · Régional, National B",
+   "sources": [
+    "Tennis2Table (tennis2table.com)"
+   ]
+  }
+ ]
 }

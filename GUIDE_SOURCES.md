@@ -14,7 +14,9 @@ l'ordinateur puis renvoyer le fichier.
 - `collector/sources/__init__.py` : la liste des sources utilisées. Les
   premières sont prioritaires en cas de doublon.
 - `collector/common.py` : les outils prêts à l'emploi :
-  - `telecharger(url)` télécharge une page ;
+  - `telecharger_poliment(url)` vérifie le robots.txt du site, attend une
+    seconde, puis télécharge la page (à préférer) ;
+  - `telecharger(url)` télécharge une page sans vérification ;
   - `trouver_dates(texte, date_reference)` lit les dates en français,
     par exemple « samedi 27 et dimanche 28 juin 2026 » ;
   - `trouver_commune(texte)` trouve une commune du 35 et son code postal ;
@@ -24,14 +26,45 @@ l'ordinateur puis renvoyer le fichier.
 Le collecteur s'occupe ensuite tout seul de :
 - retirer les tournois hors Ille-et-Vilaine (code postal ≠ 35xxx) ;
 - retirer les tournois passés ;
-- fusionner les doublons (même date de début et même commune) ;
+- fusionner les doublons : même date de début, et même commune ou
+  communes à moins de 15 km avec un mot du nom en commun ;
 - garder les anciennes données d'une source si elle tombe en panne.
 
-## 2. Ajouter une nouvelle source
+## 2. Ajouter, retirer ou corriger un club (le plus simple)
 
-Exemple : le site d'un club qui publie ses tournois sur une page.
+Les sites des clubs sont listés dans `collector/clubs_35.json`. Chaque club
+ressemble à ceci :
 
-1. Vérifiez que c'est autorisé : ouvrez `https://site-du-club.fr/robots.txt`.
+```json
+{
+ "nom": "LA MEZIERE A.S. T.T.",
+ "commune": "La Mézière",
+ "site": "https://asttlameziere.fr",
+ "flux": "https://asttlameziere.fr/rss/articles",
+ "actif": true,
+ "note": ""
+}
+```
+
+- **Ajouter un club** : copiez un bloc, avec la virgule qui le sépare du
+  suivant, et changez les valeurs.
+  `commune` doit être écrite comme sur la liste officielle, avec les accents
+  et les tirets (« Saint-Malo »).
+- **Flux** : adresse du flux RSS du site. Laissez `""` si vous ne la
+  connaissez pas : la page d'accueil sera lue à la place. Sur un site
+  WordPress, le flux est souvent `https://site/feed/`. Sur Sportsregions ou
+  Clubeo, cherchez l'icône RSS en bas de page.
+- **Ignorer un club** : mettez `"actif": false`.
+- Facebook interdit la lecture automatique : un club présent seulement sur
+  Facebook ne peut pas être suivi. Utilisez le bouton ＋ de l'application.
+
+Le collecteur vérifie toujours le robots.txt du site avant de le lire.
+
+## 3. Ajouter une nouvelle source
+
+Exemple : un site qui publie ses tournois sur une page.
+
+1. Vérifiez que c'est autorisé : ouvrez `https://le-site.fr/robots.txt`.
    La page voulue ne doit pas être listée après `Disallow:`.
    Préférez toujours un flux officiel (RSS, API) quand il existe.
    Pour un site WordPress, essayez `https://site/wp-json/wp/v2/posts`.
@@ -42,14 +75,14 @@ Exemple : le site d'un club qui publie ses tournois sur une page.
 import re
 from datetime import date
 
-from common import html_vers_texte, telecharger, tournoi, trouver_commune, trouver_dates
+from common import html_vers_texte, telecharger_poliment, tournoi, trouver_commune, trouver_dates
 
 NOM = "TT Mon Club"
 URL = "https://www.mon-club.fr/tournois"
 
 
 def recuperer():
-    page = telecharger(URL)
+    page = telecharger_poliment(URL)
     texte = html_vers_texte(page)
     resultats = []
     # Exemple : un tournoi par paragraphe contenant le mot « tournoi »
@@ -99,7 +132,7 @@ python3 collector/collect.py
 Astuce : vous pouvez demander à Claude d'écrire le fichier de la nouvelle
 source en lui donnant l'adresse de la page.
 
-## 3. Une source est en panne (⚠️ dans le menu de l'application)
+## 4. Une source est en panne (⚠️ dans le menu de l'application)
 
 1. Sur GitHub : **Actions** → dernière exécution → étape **Collecte**.
    Le message d'erreur s'affiche sous le nom de la source.
@@ -115,7 +148,7 @@ source en lui donnant l'adresse de la page.
 3. Pour désactiver une source, retirez-la de la liste `SOURCES` dans
    `collector/sources/__init__.py`.
 
-## 4. Sources possibles pour plus tard
+## 5. Sources possibles pour plus tard
 
 - **HelloAsso** : son API officielle (https://api.helloasso.com) permet de
   chercher des événements. Il faut créer un compte et obtenir des clés
@@ -126,9 +159,9 @@ source en lui donnant l'adresse de la page.
   auprès de son service informatique. À n'envisager que si la FFTT confirme
   que la liste des tournois y est disponible.
 - **UFOLEP 35 / FSGT 35** : s'ils publient un calendrier de tennis de table
-  en ligne, même méthode qu'au point 2.
+  en ligne, même méthode qu'au point 3.
 
-## 5. Modifier l'application (couleurs, textes…)
+## 6. Modifier l’application (couleurs, textes…)
 
 Les fichiers sont dans `docs/` : `index.html` (structure), `style.css`
 (couleurs, tailles), `app.js` (fonctionnement).
@@ -146,7 +179,7 @@ voir la nouvelle version.
 Les **données** (`docs/data/tournois.json`), elles, se mettent à jour toutes
 seules, sans changer la version.
 
-## 6. Changer l'heure de la collecte
+## 7. Changer l’heure de la collecte
 
 Dans `.github/workflows/collecte.yml`, la ligne `- cron: "0 5 * * *"` veut
 dire « tous les jours à 5h UTC », soit 6h en hiver et 7h en été à Paris.

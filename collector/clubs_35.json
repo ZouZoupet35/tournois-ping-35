@@ -1,0 +1,258 @@
+[
+ {
+  "nom": "LA MEZIERE A.S. T.T.",
+  "commune": "La Mézière",
+  "site": "https://asttlameziere.fr",
+  "flux": "https://asttlameziere.fr/rss/articles",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "CJF / SAINT-MALO U.P.",
+  "commune": "Saint-Malo",
+  "site": "https://www.cjf-upsm.com",
+  "flux": "https://www.cjf-upsm.com/rss/news",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "RENNES CERCLE PAUL BERT",
+  "commune": "Rennes",
+  "site": "https://cpbrennestt.fr",
+  "flux": "https://cpbrennestt.fr/rss/articles",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "RENNES TOUR D AUVERGNE",
+  "commune": "Rennes",
+  "site": "https://ping.tourdauvergneasso.com",
+  "flux": "https://ping.tourdauvergneasso.com/feed/",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "CESSON O.C.",
+  "commune": "Cesson-Sévigné",
+  "site": "https://www.occessontt.fr",
+  "flux": "https://www.occessontt.fr/feed/",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "U.S. VERN",
+  "commune": "Vern-sur-Seiche",
+  "site": "https://usverntt.fr",
+  "flux": "",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "BRETEILLAISE T.T. ASS.",
+  "commune": "Breteil",
+  "site": "https://www.breteiltennisdetable.fr",
+  "flux": "",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "BRUZ AMICALE LAIQUE",
+  "commune": "Bruz",
+  "site": "https://bruz-tennisdetable.fr",
+  "flux": "https://bruz-tennisdetable.fr/rss/articles",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "TAILLIS ST CHRISTOPHE BOIS ES",
+  "commune": "Taillis",
+  "site": "https://www.facebook.com/taillistt35/",
+  "flux": "",
+  "actif": false,
+  "note": "Facebook : lecture automatique interdite"
+ },
+ {
+  "nom": "MONTAUBAN DE BRETAGNE O.C.",
+  "commune": "Montauban-de-Bretagne",
+  "site": "https://ocmtennisdetable.com",
+  "flux": "https://ocmtennisdetable.com/feed/",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "MELESSE PING",
+  "commune": "Melesse",
+  "site": "http://www.melesseping.net",
+  "flux": "https://www.melesseping.net/0_wp-4.5-fr_FR/feed/",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "RENNES AVENIR",
+  "commune": "Rennes",
+  "site": "http://www.avenirderennestt.fr",
+  "flux": "https://www.avenirderennestt.fr/feed/",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "MEDREAC-QUEDILLAC U.P.",
+  "commune": "Quédillac",
+  "site": "https://medreacquedillac-tt.sportsregions.fr",
+  "flux": "https://medreacquedillac-tt.sportsregions.fr/rss/news",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "TENNIS DE TABLE REDON",
+  "commune": "Redon",
+  "site": "https://ttredon.sportsregions.fr",
+  "flux": "https://ttredon.sportsregions.fr/rss/news",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "THORIGNE-FOUILLARD T.T.",
+  "commune": "Thorigné-Fouillard",
+  "site": "http://www.thorigne-tt.fr",
+  "flux": "",
+  "actif": true,
+  "note": "site injoignable le 28/11/2026"
+ },
+ {
+  "nom": "MONTGERMONT TT",
+  "commune": "Montgermont",
+  "site": "http://www.TTMontgermont.com",
+  "flux": "",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "RAQUETTE D OR A.T.T.",
+  "commune": "L'Hermitage",
+  "site": "https://raquettedor-att.fr",
+  "flux": "",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "AS BAIN DE BRETAGNE TT",
+  "commune": "Bain-de-Bretagne",
+  "site": "https://usbain-tennisdetable.sportsregions.fr/",
+  "flux": "",
+  "actif": true,
+  "note": "site injoignable le 28/11/2026"
+ },
+ {
+  "nom": "CHATEAUGIRON T.T.",
+  "commune": "Châteaugiron",
+  "site": "https://www.chateaugiron-tt.com",
+  "flux": "https://www.chateaugiron-tt.com/rss/blog",
+  "actif": false,
+  "note": "robots.txt interdit la lecture automatique"
+ },
+ {
+  "nom": "ST AUBIN DU CORMIER ASSA TT",
+  "commune": "Saint-Aubin-du-Cormier",
+  "site": "https://assatt.fr",
+  "flux": "https://assatt.fr/feed",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "MONTFORT T.T.",
+  "commune": "Montfort-sur-Meu",
+  "site": "https://www.montforttt35.com",
+  "flux": "https://www.montforttt35.com/rss/news",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "US TREMBLAY",
+  "commune": "Le Tiercent",
+  "site": "http://www.ustremblaytt.fr",
+  "flux": "https://www.ustremblaytt.fr/feed/",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "BETTONNAIS C.S.",
+  "commune": "Betton",
+  "site": "https://csbettontt.kalisport.com",
+  "flux": "https://csbettontt.kalisport.com/rss/articles",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "GUIPRY-MESSAC U.S",
+  "commune": "Guipry-Messac",
+  "site": "http://www.usgm-tt.fr",
+  "flux": "",
+  "actif": true,
+  "note": "site injoignable le 28/11/2026"
+ },
+ {
+  "nom": "JANZÉ TENNIS DE TABLE",
+  "commune": "Janzé",
+  "site": "https://www.janzeping.fr",
+  "flux": "https://www.janzeping.fr/rss/news",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "TT BAULON ST THURIAL",
+  "commune": "Baulon",
+  "site": "http://ttbstt.free.fr",
+  "flux": "",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "RAQUETTE BRECEENNE",
+  "commune": "Brécé",
+  "site": "https://www.raquettebreceenne.com",
+  "flux": "",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "TT FOUGERES-JAVENE-LECOUSSE",
+  "commune": "Javené",
+  "site": "http://ttfjl.fr",
+  "flux": "https://ttfjl.fr/feed/",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "T.T. BOURG DES COMPTES",
+  "commune": "Bourg-des-Comptes",
+  "site": "http://ttbdc.free.fr",
+  "flux": "",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "LA RICHARDAIS PING",
+  "commune": "La Richardais",
+  "site": "https://larichardaisping.sportsregions.fr",
+  "flux": "https://larichardaisping.sportsregions.fr/rss/news",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "US CHANTELOUP TENNIS DE TABLE",
+  "commune": "Chanteloup",
+  "site": "https://chanteloup-tt.clubeo.com",
+  "flux": "https://chanteloup-tt.clubeo.com/dernieres-mises-a-jour.xml",
+  "actif": true,
+  "note": ""
+ },
+ {
+  "nom": "GEVEZE TENNIS DE TABLE AS",
+  "commune": "Gévezé",
+  "site": "https://asgevezett.sportsregions.fr/",
+  "flux": "",
+  "actif": true,
+  "note": "site injoignable le 28/11/2026"
+ }
+]

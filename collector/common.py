@@ -8,9 +8,13 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import math
 import re
+import time
 import unicodedata
+import urllib.parse
 import urllib.request
+import urllib.robotparser
 from datetime import date
 from pathlib import Path
 
@@ -201,6 +205,33 @@ def telecharger(url: str, timeout: int = 30) -> str:
         return rep.read().decode(charset, errors="replace")
 
 
+_ROBOTS: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+
+
+def autorise(url: str) -> bool:
+    """Le robots.txt du site autorise-t-il notre collecteur à lire cette page ?"""
+    p = urllib.parse.urlparse(url)
+    base = f"{p.scheme}://{p.netloc}"
+    if base not in _ROBOTS:
+        rp = urllib.robotparser.RobotFileParser()
+        try:
+            rp.parse(telecharger(base + "/robots.txt", timeout=15).splitlines())
+            _ROBOTS[base] = rp
+        except Exception:
+            _ROBOTS[base] = None          # pas de robots.txt : lecture autorisée
+    rp = _ROBOTS[base]
+    return rp is None or rp.can_fetch(USER_AGENT, url)
+
+
+def telecharger_poliment(url: str, pause: float = 1.0, timeout: int = 30) -> str:
+    """Vérifie le robots.txt, attend un peu (pour ne pas surcharger le site),
+    puis télécharge. Lève PermissionError si le site refuse."""
+    if not autorise(url):
+        raise PermissionError(f"robots.txt interdit {url}")
+    time.sleep(pause)
+    return telecharger(url, timeout=timeout)
+
+
 # --------------------------------------------------------------------------
 # Identifiant stable et dédoublonnage
 # --------------------------------------------------------------------------
@@ -212,22 +243,51 @@ def calculer_id(t: dict) -> str:
     return hashlib.sha1(cle_doublon(t).encode()).hexdigest()[:12]
 
 
+MOTS_VIDES = set("""tournoi tournois national nationale regional regionale departemental
+    tennis table tt ping club de du des la le les et a au en b c edition eme er
+    open annuel 1er 2eme 3eme 4eme 5eme 6eme 7eme 8eme 9eme 10eme fftt""".split())
+
+
+def _mots(t: dict) -> set[str]:
+    return {m for m in normaliser(t["nom"] + " " + t.get("description", "")[:80]).split()
+            if len(m) > 2 and m not in MOTS_VIDES and not m.isdigit()}
+
+
+def _km(a: dict, b: dict) -> float:
+    ca, cb = commune(a["ville"]), commune(b["ville"])
+    if not ca or not cb:
+        return 999.0
+    r = math.pi / 180
+    x = (math.sin((cb["lat"] - ca["lat"]) * r / 2) ** 2 + math.cos(ca["lat"] * r)
+         * math.cos(cb["lat"] * r) * math.sin((cb["lon"] - ca["lon"]) * r / 2) ** 2)
+    return 12742 * math.asin(math.sqrt(x))
+
+
+def meme_tournoi(a: dict, b: dict) -> bool:
+    """Même date de début, et même commune — ou communes voisines (< 15 km)
+    avec un mot du nom en commun (ex. « Fougères » / « Javené »)."""
+    if a["date_debut"] != b["date_debut"]:
+        return False
+    if normaliser(a["ville"]) == normaliser(b["ville"]):
+        return True
+    return _km(a, b) < 15 and bool(_mots(a) & _mots(b))
+
+
 def fusionner(tournois: list[dict]) -> list[dict]:
-    """Deux tournois le même jour dans la même commune = le même tournoi.
-    On garde la première valeur non vide de chaque champ (les sources
-    sont passées dans l'ordre de fiabilité) et on cumule les sources."""
-    resultat: dict[str, dict] = {}
+    """Regroupe les doublons. On garde la première valeur non vide de chaque
+    champ (les sources sont passées dans l'ordre de priorité) et on cumule
+    les sources."""
+    resultat: list[dict] = []
     for t in tournois:
-        k = cle_doublon(t)
-        if k not in resultat:
-            resultat[k] = dict(t, sources=list(t["sources"]))
+        base = next((r for r in resultat if meme_tournoi(r, t)), None)
+        if base is None:
+            resultat.append(dict(t, sources=list(t["sources"])))
             continue
-        base = resultat[k]
         for champ, valeur in t.items():
             if champ == "sources":
                 base["sources"] += [s for s in valeur if s not in base["sources"]]
             elif base.get(champ) in (None, "") and valeur not in (None, ""):
                 base[champ] = valeur
-    for t in resultat.values():
+    for t in resultat:
         t["id"] = calculer_id(t)
-    return list(resultat.values())
+    return resultat
