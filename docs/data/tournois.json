@@ -1,0 +1,18 @@
+{
+ "maj": "2026-11-28T13:55:51+00:00",
+ "sources": [
+  {
+   "nom": "Comité 35 (cdtt35.com)",
+   "ok": true,
+   "nb": 1,
+   "erreur": ""
+  },
+  {
+   "nom": "Ligue de Bretagne (lbretagnett.com)",
+   "ok": true,
+   "nb": 3,
+   "erreur": ""
+  }
+ ],
+ "tournois": []
+}

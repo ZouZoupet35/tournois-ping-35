@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tournois Ping 35</title>
+  <meta name="description" content="Tournois de tennis de table en Ille-et-Vilaine">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <button class="icone" id="btn-retour" hidden aria-label="Retour">←</button>
+    <h1 id="titre">Tournois Ping 35</h1>
+    <button class="icone" id="btn-actualiser" aria-label="Actualiser">⟳</button>
+    <button class="icone" id="btn-reglages" aria-label="Menu">⋮</button>
+  </header>
+
+  <div id="tirer" aria-hidden="true">↓ Relâcher pour actualiser</div>
+  <div id="bandeaux"></div>
+
+  <!-- ===================== LISTE ===================== -->
+  <main id="vue-liste" class="vue">
+    <div class="recherche">
+      <input id="recherche" type="search" placeholder="Rechercher (nom, ville, club…)" autocomplete="off">
+    </div>
+    <div class="puces" role="group" aria-label="Type de tournoi">
+      <button class="puce actif" data-type="tous">Tous</button>
+      <button class="puce" data-type="fftt">Homologués FFTT</button>
+      <button class="puce" data-type="loisir">Loisir</button>
+      <button class="puce" data-type="favoris">★ Favoris</button>
+    </div>
+    <div class="filtres">
+      <select id="f-mois" aria-label="Mois"><option value="">Mois</option></select>
+      <select id="f-ville" aria-label="Ville"><option value="">Ville</option></select>
+      <select id="f-distance" aria-label="Distance">
+        <option value="">Distance</option>
+        <option value="10">≤ 10 km</option>
+        <option value="20">≤ 20 km</option>
+        <option value="30">≤ 30 km</option>
+        <option value="50">≤ 50 km</option>
+      </select>
+    </div>
+    <p id="etat" class="etat"></p>
+    <ul id="liste" class="liste"></ul>
+    <button id="btn-ajouter" class="flottant" aria-label="Ajouter un tournoi">＋</button>
+  </main>
+
+  <!-- ===================== DÉTAIL ===================== -->
+  <main id="vue-detail" class="vue" hidden></main>
+
+  <!-- ===================== FORMULAIRE ===================== -->
+  <main id="vue-formulaire" class="vue" hidden>
+    <form id="formulaire" class="formulaire" novalidate>
+      <p class="aide">Ce tournoi sera enregistré <b>uniquement sur ce téléphone</b>.
+        Pensez à faire une sauvegarde de temps en temps (menu ⋮).</p>
+      <label>Nom du tournoi *<input name="nom" required maxlength="120"></label>
+      <label>Type
+        <select name="type">
+          <option value="loisir">Loisir / Open à tous</option>
+          <option value="fftt">Homologué FFTT (points)</option>
+        </select>
+      </label>
+      <div class="deux">
+        <label>Date de début *<input name="date_debut" type="date" required></label>
+        <label>Date de fin<input name="date_fin" type="date"></label>
+      </div>
+      <label>Heure de début<input name="heure" placeholder="ex. 9h00" maxlength="20"></label>
+      <label>Commune (Ille-et-Vilaine) *<input name="ville" list="communes" required autocomplete="off"></label>
+      <datalist id="communes"></datalist>
+      <label>Salle / adresse<input name="adresse" maxlength="200"></label>
+      <label>Tableaux / catégories<textarea name="tableaux" rows="2" maxlength="500"></textarea></label>
+      <label>Prix d'inscription<input name="prix" placeholder="ex. 8 € par tableau" maxlength="100"></label>
+      <label>Date limite d'inscription<input name="date_limite" type="date"></label>
+      <label>Lien d'inscription<input name="lien_inscription" type="url" placeholder="https://…"></label>
+      <label>Lien de la source (Facebook, site du club…)<input name="lien_source" type="url" placeholder="https://…"></label>
+      <label>Lien du règlement (PDF)<input name="lien_reglement" type="url" placeholder="https://…"></label>
+      <label>Notes<textarea name="description" rows="3" maxlength="1000"></textarea></label>
+      <p id="erreur-form" class="erreur" role="alert"></p>
+      <button class="bouton principal" type="submit">Enregistrer</button>
+    </form>
+  </main>
+
+  <!-- ===================== MENU / RÉGLAGES ===================== -->
+  <main id="vue-reglages" class="vue" hidden>
+    <section class="carte-bloc">
+      <h2>Apparence</h2>
+      <div class="puces" role="group" aria-label="Thème">
+        <button class="puce" data-theme-choix="auto">Automatique</button>
+        <button class="puce" data-theme-choix="light">Clair</button>
+        <button class="puce" data-theme-choix="dark">Sombre</button>
+      </div>
+    </section>
+    <section class="carte-bloc">
+      <h2>Notifications</h2>
+      <p id="notif-etat" class="aide"></p>
+      <button class="bouton" id="btn-notif">Activer les notifications</button>
+      <p class="aide">Vous serez prévenu d'un nouveau tournoi et, pour vos favoris,
+        3 jours avant la date limite d'inscription.</p>
+    </section>
+    <section class="carte-bloc">
+      <h2>Mes tournois ajoutés à la main</h2>
+      <p class="aide">Sauvegardez vos ajouts et favoris dans un fichier (à garder
+        dans « Téléchargements » ou à vous envoyer par e-mail).</p>
+      <button class="bouton" id="btn-exporter">Sauvegarder dans un fichier</button>
+      <label class="bouton">Restaurer depuis un fichier
+        <input type="file" id="fichier-import" accept="application/json,.json" hidden>
+      </label>
+    </section>
+    <section class="carte-bloc">
+      <h2>Sources des données</h2>
+      <div id="sources"></div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
