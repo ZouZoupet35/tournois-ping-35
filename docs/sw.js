@@ -1,7 +1,7 @@
 /* Service worker : fonctionnement hors ligne + notifications.
    ⚠️ Après une modification de l'application (html/css/js), augmenter VERSION
    pour que les téléphones téléchargent la nouvelle version. */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE_APP = `tournois-app-${VERSION}`;
 const CACHE_DONNEES = "tournois-donnees";
 const CACHE_ETAT = "tournois-etat";
