@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-05T14:05:25+00:00",
+ "maj": "2026-12-06T14:15:00+00:00",
  "sources": [
   {
    "nom": "Tennis2Table (tennis2table.com)",
@@ -16,7 +16,7 @@
   {
    "nom": "Tournois TT (tournois-tt.fr)",
    "ok": true,
-   "nb": 85,
+   "nb": 89,
    "erreur": ""
   },
   {
@@ -54,7 +54,8 @@
    "homologation": "",
    "description": "Du 2 au 3 janvier 2027 · Régional, National B",
    "sources": [
-    "Tennis2Table (tennis2table.com)"
+    "Tennis2Table (tennis2table.com)",
+    "Tournois TT (tournois-tt.fr)"
    ]
   }
  ]
