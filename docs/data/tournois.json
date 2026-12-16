@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-14T22:03:44+00:00",
+ "maj": "2026-12-16T00:58:42+00:00",
  "sources": [
   {
    "nom": "Tennis2Table (tennis2table.com)",
@@ -28,7 +28,7 @@
   {
    "nom": "Sites des clubs du 35",
    "ok": true,
-   "nb": 6,
+   "nb": 5,
    "erreur": ""
   }
  ],
