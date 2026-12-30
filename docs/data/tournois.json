@@ -1,10 +1,10 @@
 {
- "maj": "2026-12-29T13:22:42+00:00",
+ "maj": "2026-12-30T12:37:49+00:00",
  "sources": [
   {
    "nom": "Tennis2Table (tennis2table.com)",
    "ok": true,
-   "nb": 1,
+   "nb": 2,
    "erreur": ""
   },
   {
@@ -28,7 +28,7 @@
   {
    "nom": "Sites des clubs du 35",
    "ok": true,
-   "nb": 5,
+   "nb": 4,
    "erreur": ""
   }
  ],
@@ -39,23 +39,47 @@
    "type": "fftt",
    "date_debut": "2027-01-02",
    "date_fin": "2027-01-03",
-   "heure": "9h00",
+   "heure": "",
    "ville": "Cesson-Sévigné",
    "code_postal": "35510",
    "adresse": "1d Boulevard de Dézerseul, 35510 Cesson-Sévigné",
    "lat": 48.1189174,
    "lon": -1.5976746,
-   "tableaux": "— Samedi 2 janvier 2027 —\n9h00 · 500 à 799 points (60 places)\n10h15 · 500 à 1399 points (60 places)\n11h30 · 500 à 999 points (60 places)\n12h45 · 500 à 1699 points (48 places)\n14h30 · 500 à 1199 points (60 places)\n15h45 · 500 à n°1000 (36 places)\n17h00 · Tableau féminin (24 places)\n— Dimanche 3 janvier 2027 —\n9h00 · 500 à 899 points (60 places)\n10h15 · 500 à 1599 points (60 places)\n11h30 · 500 à 1099 points (60 places)\n13h00 · Benjamins / Minimes (24 places)\n13h00 · 500 à 1999 points (48 places)\n14h45 · 500 à 1299 points (60 places)\n16h00 · 500 à n°1 (24 places)",
+   "tableaux": "",
    "prix": "",
    "date_limite": "",
-   "lien_inscription": "https://occessontt.fr/tournoi-visual/tournoi-visual-sinscrire/",
+   "lien_inscription": "",
    "lien_source": "https://tennis2table.com/tournoi-national-visual-2",
-   "lien_reglement": "https://tennis2table.com/wp-content/uploads/t2t-reglements/reglement-tournoi-2-3-janvier-2027-dd061ba6a8.pdf",
+   "lien_reglement": "https://apiv2.fftt.com/api/files/cd62d508-4e77-400b-83a6-13ffeaa7cbb0/Reglement%20tournoi%202-3%20janvier%202027.pdf",
    "homologation": "",
    "description": "Du 2 au 3 janvier 2027 · Régional, National B · Club : CESSON O.C.",
    "sources": [
     "Tennis2Table (tennis2table.com)",
     "Tournois TT (tournois-tt.fr)"
+   ]
+  },
+  {
+   "id": "2c8b063cdfaa",
+   "nom": "12e tournoi de tennis de table de Janzé",
+   "type": "loisir",
+   "date_debut": "2027-06-04",
+   "date_fin": "2027-06-04",
+   "heure": "",
+   "ville": "Janzé",
+   "code_postal": "35150",
+   "adresse": "Salle omnisports n°1, rue Pierre et Marie Curie, 35150 Janzé",
+   "lat": 47.96371,
+   "lon": -1.49558,
+   "tableaux": "",
+   "prix": "",
+   "date_limite": "",
+   "lien_inscription": "",
+   "lien_source": "https://tennis2table.com/12e-tournoi-de-tennis-de-table-de-janze",
+   "lien_reglement": "",
+   "homologation": "",
+   "description": "Ouvert à tous · Club : Volontaires Janzéens Tennis de Table",
+   "sources": [
+    "Tennis2Table (tennis2table.com)"
    ]
   }
  ]
